@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunil Thakur — GIS & Drone Survey Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#060B14;--ink2:#0D1421;--panel:rgba(255,255,255,0.03);--border:rgba(255,255,255,0.07);--bh:rgba(0,210,255,0.35);--steel:#7A90AA;--mist:#B0C4D8;--sky:#00D2FF;--sky2:#0085FF;--gold:#F5C842;--green:#22D97A;--white:#F4F8FF;--r:14px;--nh:72px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--white);font-family:'Inter',sans-serif;font-weight:400;overflow-x:hidden;cursor:none;}
+#cur{position:fixed;width:8px;height:8px;background:var(--sky);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .15s,height .15s;}
+#cur-ring{position:fixed;width:34px;height:34px;border:1px solid rgba(0,210,255,0.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .2s;}
+body::before{content:'';position:fixed;inset:0;z-index:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.022;pointer-events:none;}
+.blob{position:fixed;border-radius:50%;filter:blur(130px);pointer-events:none;z-index:0;}
+.b1{width:700px;height:700px;background:rgba(0,133,255,0.07);top:-250px;right:-200px;}
+.b2{width:500px;height:500px;background:rgba(0,210,255,0.05);bottom:10%;left:-180px;}
+.b3{width:350px;height:350px;background:rgba(245,200,66,0.04);bottom:-80px;right:5%;}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nh);padding:0 4rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid transparent;transition:all .4s;}
+nav.scrolled{background:rgba(6,11,20,0.9);backdrop-filter:blur(24px);border-color:var(--border);}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.3rem;letter-spacing:.04em;color:var(--white);}
+.nav-links{display:flex;gap:2.8rem;list-style:none;}
+.nav-links a{color:var(--steel);text-decoration:none;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:color .2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{padding:.5rem 1.3rem;border:1px solid var(--bh);color:var(--sky);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-decoration:none;border-radius:3px;transition:all .2s;}
+.nav-cta:hover{background:var(--sky);color:var(--ink);}
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 0.9fr;align-items:center;padding:calc(var(--nh) + 4rem) 4rem 5rem;position:relative;z-index:1;gap:5rem;}
+.hero-eyebrow{display:flex;align-items:center;gap:.8rem;margin-bottom:1.6rem;}
+.eyebrow-line{width:28px;height:1px;background:var(--sky);}
+.eyebrow-text{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);}
+h1{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(3.4rem,6.5vw,6rem);line-height:1.0;letter-spacing:-.01em;margin-bottom:1.2rem;}
+h1 em{font-style:italic;color:var(--sky);}
+.hero-sub{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.hero-desc{color:var(--steel);font-size:.95rem;line-height:1.85;max-width:440px;margin-bottom:2.8rem;}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;}
+.btn-sky{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.9rem;background:var(--sky);color:var(--ink);font-family:'Inter',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:transform .2s,box-shadow .2s;}
+.btn-sky:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,210,255,.28);}
+.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.9rem;background:transparent;color:var(--mist);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-decoration:none;border:1px solid var(--border);border-radius:3px;transition:all .2s;}
+.btn-ghost:hover{border-color:var(--steel);color:var(--white);}
+.hero-right{position:relative;}
+.hero-badge{position:absolute;top:-1.2rem;right:0;background:var(--gold);color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.1em;padding:.45rem .9rem;border-radius:20px;font-weight:700;z-index:2;}
+.hero-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:2.4rem;backdrop-filter:blur(12px);}
+.hc-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel);margin-bottom:1.6rem;}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.kpi{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:10px;padding:1.2rem;transition:border-color .3s;}
+.kpi:hover{border-color:var(--bh);}
+.kpi-val{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:700;color:var(--white);line-height:1;margin-bottom:.3rem;}
+.kpi-val .hl{color:var(--sky);}
+.kpi-lbl{font-size:.7rem;color:var(--steel);line-height:1.45;font-weight:500;}
+.profile-photo-wrap{position:relative;display:inline-block;margin-bottom:1.8rem;}
+.profile-photo{width:140px;height:150px;border-radius:50%;object-fit:cover;border:2px solid rgba(0,210,255,.3);display:block;object-position:center 15%;}
+.profile-photo-placeholder{width:100px;height:100px;border-radius:50%;background:rgba(0,210,255,.06);border:2px dashed rgba(0,210,255,.25);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.1em;color:var(--steel);text-align:center;line-height:1.5;padding:.5rem;}
+.profile-status{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--green);border:2.5px solid var(--ink);bottom:6px;right:8px;box-shadow:0 0 0 3px rgba(34,217,122,0.25);}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--steel);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;animation:float 3s ease-in-out infinite;}
+.scroll-line{width:1px;height:38px;background:linear-gradient(180deg,var(--sky),transparent);}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+/* SECTIONS */
+section{padding:8rem 4rem;position:relative;z-index:1;}
+.section-header{margin-bottom:4rem;}
+.section-eyebrow{display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem;}
+.section-num{font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--sky);letter-spacing:.12em;}
+.sep{width:18px;height:1px;background:var(--border);}
+.section-label{font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--steel);letter-spacing:.14em;text-transform:uppercase;}
+h2{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(2.2rem,3.5vw,3.2rem);letter-spacing:-.01em;line-height:1.15;color:var(--white);}
+h2 span{color:var(--sky);font-style:italic;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border) 30%,var(--border) 70%,transparent);}
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:2px;}
+.exp-item{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border-color .3s;}
+.exp-item:hover{border-color:rgba(0,210,255,.2);}
+.exp-header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;padding:1.7rem 2rem;cursor:pointer;user-select:none;}
+.exp-role{font-family:'Playfair Display',serif;font-weight:600;font-size:1.1rem;margin-bottom:.2rem;}
+.exp-co{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--sky);letter-spacing:.08em;}
+.exp-meta{display:flex;align-items:center;gap:1rem;}
+.exp-period{font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:.08em;color:var(--steel);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.28rem .75rem;border-radius:20px;white-space:nowrap;}
+.exp-arrow{width:26px;height:26px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--steel);font-size:.72rem;transition:all .3s;}
+.exp-item.open .exp-arrow{transform:rotate(180deg);border-color:var(--sky);color:var(--sky);}
+.exp-body{max-height:0;overflow:hidden;transition:max-height .45s ease;}
+.exp-item.open .exp-body{max-height:700px;}
+.exp-inner{padding:0 2rem 2rem;}
+.exp-inner ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.exp-inner li{display:flex;gap:.8rem;align-items:flex-start;font-size:.88rem;color:var(--mist);line-height:1.65;}
+.exp-inner li::before{content:'';flex-shrink:0;width:4px;height:4px;border-radius:50%;background:var(--sky);margin-top:.65rem;}
+/* PROJECTS */
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;}
+.project-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:transform .3s,border-color .3s;}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(0,210,255,.3);}
+.project-img img{width:100%;height:175px;object-fit:cover;}
+.project-img-ph{width:100%;height:175px;background:linear-gradient(135deg,rgba(0,133,255,.1),rgba(0,210,255,.05));display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:var(--steel);letter-spacing:.1em;}
+.project-content{padding:1.5rem;}
+.project-title{font-family:'Playfair Display',serif;font-weight:600;font-size:1.1rem;margin-bottom:.5rem;}
+.project-desc{font-size:.82rem;color:var(--steel);line-height:1.65;margin-bottom:1rem;}
+.project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;}
+.project-link{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--sky);text-decoration:none;letter-spacing:.08em;}
+.project-link:hover{text-decoration:underline;}
+/* MAP */
+#map-section{background:var(--ink2);}
+.map-container{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;}
+.map-legend{display:flex;flex-direction:column;gap:2rem;padding-top:1rem;}
+.legend-group-title{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);}
+.legend-items{display:flex;flex-direction:column;gap:.5rem;}
+.legend-item{display:flex;align-items:center;gap:.7rem;font-size:.82rem;color:var(--mist);}
+.ldot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.dot-ray{background:#00D2FF;box-shadow:0 0 6px rgba(0,210,255,.6);}
+.dot-csp{background:#22D97A;box-shadow:0 0 6px rgba(34,217,122,.6);}
+.dot-hfa{background:#F5C842;box-shadow:0 0 6px rgba(245,200,66,.6);}
+.dot-sc{background:#FF6B6B;box-shadow:0 0 6px rgba(255,107,107,.6);}
+.dot-drone{background:#C084FC;box-shadow:0 0 6px rgba(192,132,252,.6);}
+.dot-usha{background:#FB923C;box-shadow:0 0 6px rgba(251,146,60,.6);}
+.map-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;}
+.map-stat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:1.1rem;text-align:center;}
+.map-stat-val{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--sky);line-height:1;}
+.map-stat-lbl{font-size:.7rem;color:var(--steel);margin-top:.3rem;}
+.india-map-wrap{position:relative;}
+/* Image map container */
+.img-map-container{position:relative;display:block;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 0 60px rgba(0,210,255,0.1);}
+.india-bg-img{width:100%;display:block;border-radius:16px;}
+/* Pin dots overlaid on image */
+.ipin{position:absolute;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);cursor:pointer;z-index:5;transition:transform .2s,box-shadow .2s;}
+.ipin:hover{transform:translate(-50%,-50%) scale(1.8);}
+.ipin.ray{background:#00D2FF;box-shadow:0 0 8px 3px rgba(0,210,255,0.65);color:#00D2FF;}
+.ipin.csp{background:#22D97A;box-shadow:0 0 8px 3px rgba(34,217,122,0.65);}
+.ipin.hfa{background:#F5C842;box-shadow:0 0 10px 4px rgba(245,200,66,0.7);}
+.ipin.sc{background:#FF6B6B;box-shadow:0 0 8px 3px rgba(255,107,107,0.65);}
+.ipin.drone{background:#C084FC;box-shadow:0 0 10px 4px rgba(192,132,252,0.7);}
+.ipin.usha{background:#FB923C;box-shadow:0 0 10px 4px rgba(251,146,60,0.7);}
+/* Pulse rings on key dots */
+.ipin.pulse-dot::before,.ipin.pulse-dot::after{content:'';position:absolute;top:50%;left:50%;border-radius:50%;transform:translate(-50%,-50%);animation:pinPulse 2.2s ease-out infinite;}
+.ipin.pulse-dot::before{width:28px;height:28px;border:2px solid currentColor;opacity:0;}
+.ipin.pulse-dot::after{width:44px;height:44px;border:1.5px solid currentColor;opacity:0;animation-delay:.55s;}
+.ipin.drone{color:#C084FC;}
+.ipin.hfa{color:#F5C842;}
+.ipin.usha{color:#FB923C;}
+@keyframes pinPulse{0%{transform:translate(-50%,-50%) scale(.5);opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+/* legacy SVG dot support */
+.map-dot{cursor:pointer;}
+.map-dot circle.outer{transition:r .25s;}
+.map-dot:hover circle.outer{r:15!important;}
+.map-tooltip{position:absolute;background:rgba(6,11,20,.96);border:1px solid var(--bh);border-radius:8px;padding:.7rem 1rem;font-size:.75rem;color:var(--white);pointer-events:none;white-space:normal;max-width:260px;z-index:10;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;font-family:'IBM Plex Mono',monospace;}
+.map-tooltip.vis{opacity:1;transform:translateY(0);}
+.tt-city{font-weight:700;color:var(--sky);margin-bottom:.3rem;font-size:.78rem;}
+.tt-proj{color:var(--steel);font-size:.67rem;line-height:1.5;}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+.pulse{animation:pulse 2.5s ease-in-out infinite;}
+@keyframes pulseRing{0%{r:12;opacity:.7}70%{r:26;opacity:0}100%{r:12;opacity:0}}
+.pulse-ring{animation:pulseRing 2.2s ease-out infinite;}
+/* SKILLS */
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+.skill-col h3{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);margin-bottom:1.5rem;padding-bottom:.8rem;border-bottom:1px solid var(--border);}
+.bar-item{margin-bottom:1.2rem;}
+.bar-top{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.5rem;}
+.bar-top .bl{color:var(--mist);font-weight:500;}
+.bar-top .bv{color:var(--steel);font-family:'IBM Plex Mono',monospace;font-size:.65rem;}
+.bar-track{height:2px;background:rgba(255,255,255,.05);border-radius:2px;}
+.bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--sky),var(--sky2));transition:width 1.3s cubic-bezier(.22,1,.36,1);}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem;}
+.tag{padding:.28rem .75rem;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.06em;border:1px solid var(--border);border-radius:20px;color:var(--steel);transition:all .2s;}
+.tag:hover{border-color:var(--sky);color:var(--sky);}
+/* EDU */
+.edu-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.edu-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:2rem;position:relative;overflow:hidden;transition:all .3s;}
+.edu-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--sky),transparent);opacity:0;transition:opacity .3s;}
+.edu-card:hover{border-color:rgba(0,210,255,.3);transform:translateY(-4px);}
+.edu-card:hover::after{opacity:1;}
+.edu-year{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:rgba(0,210,255,.1);line-height:1;margin-bottom:.5rem;}
+.edu-deg{font-family:'Playfair Display',serif;font-weight:600;font-size:1rem;margin-bottom:.3rem;}
+.edu-inst{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);}
+/* CONTACT */
+#contact{text-align:center;background:var(--ink2);border-top:1px solid var(--border);}
+.contact-wrap{max-width:600px;margin:0 auto;}
+.contact-wrap>p{color:var(--steel);font-size:.92rem;margin-bottom:2.5rem;line-height:1.7;}
+.contact-cards{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;}
+.cc{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.6rem;text-decoration:none;transition:all .2s;}
+.cc:hover{border-color:var(--bh);transform:translateY(-2px);}
+.cc-label{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-bottom:.3rem;}
+.cc-val{font-size:.92rem;color:var(--white);font-weight:600;}
+footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--steel);letter-spacing:.06em;}
+/* ANIM */
+.fade-up{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+.fade-up.in{opacity:1;transform:none;}
+[data-count]{display:inline-block;}
+@media(max-width:900px){
+  nav{padding:0 1.5rem;}
+  .nav-links,.nav-cta{display:none;}
+  .hero{grid-template-columns:1fr;padding:calc(var(--nh)+2rem) 1.5rem 3rem;gap:3rem;}
+  section{padding:5rem 1.5rem;}
+  .map-container{grid-template-columns:1fr;}
+  .project-grid{grid-template-columns:1fr;}
+  .skills-layout,.edu-row{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo"><em style="font-style:italic;color:var(--sky)">S</em>unil Thakur<span style="color:var(--sky)">.</span></div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#map-section">Impact Map</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-left">
+    <div class="profile-photo-wrap">
+      <img src="photo.jpg" alt="Sunil Thakur" class="profile-photo"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="profile-photo-placeholder" style="display:none;">photo.jpg</div>
+      <div class="profile-status"></div>
+    </div>
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">GIS &amp; Drone Survey Leader</span>
+    </div>
+    <h1>Sunil<br><em>Thakur</em></h1>
+    <p class="hero-sub">Project Manager &middot; Geospatial Technology &middot; India</p>
+    <p class="hero-desc">15+ years delivering drone surveys, Smart City GIS portals, and large-scale government programmes across India. From slum mapping in Mumbai to enterprise GIS for Rajasthan — built for the UAV era.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-sky">Get in Touch</a>
+      <a href="#experience" class="btn-ghost">View Work</a>
+      <a href="https://drive.google.com/uc?export=download&id=1nvDyCFLUM0L9b2wB--B46QOyZUC21wtf" target="_blank" class="btn-ghost">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v8M4 6l3 3 3-3M2 11h10"/></svg>
+        Download CV
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-badge">Open to Opportunities</div>
+    <div class="hero-card">
+      <div class="hc-label">Career Impact</div>
+      <div class="kpi-grid">
+        <div class="kpi fade-up">
+          <div class="kpi-val"><span style="font-size:1.8rem">₹</span><span data-count="23">0</span><span class="hl"> Cr</span></div>
+          <div class="kpi-lbl">Project executed in 2 years</div>
+        </div>
+        <div class="kpi fade-up">
+          <div class="kpi-val"><span data-count="400000" data-format="lakh">0</span><span class="hl">+</span></div>
+          <div class="kpi-lbl">Properties geo-tagged &amp; delivered</div>
+        </div>
+        <div class="kpi fade-up">
+          <div class="kpi-val"><span data-count="69">0</span></div>
+          <div class="kpi-lbl">Cities impacted across India</div>
+        </div>
+        <div class="kpi fade-up">
+          <div class="kpi-val"><span data-count="50">0</span><span class="hl">%</span></div>
+          <div class="kpi-lbl">Rise in departmental productivity</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow"><span class="section-num">01</span><div class="sep"></div><span class="section-label">Professional Experience</span></div>
+    <h2>15 Years of<br><span>Field-Proven Delivery</span></h2>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item open fade-up">
+      <div class="exp-header" onclick="toggleExp(this)">
+        <div><div class="exp-role">Project Manager — GIS</div><div class="exp-co">Aereo</div></div>
+        <div class="exp-meta"><div class="exp-period">May 2023 – Present</div><div class="exp-arrow">↓</div></div>
+      </div>
+      <div class="exp-body"><div class="exp-inner"><ul>
+        <li>Managed RIICO Drone Survey Project end-to-end, coordinating on-site and off-site teams across Rajasthan.</li>
+        <li>Coordinated with DoIT&amp;C for hosting Enterprise GIS Application on Staging and Production Servers.</li>
+        <li>Developed geospatial tools and functionalities using ArcPy scripts in QGIS and ArcGIS Pro.</li>
+        <li>Led quality checking of the database with Unit Offices before final client submission.</li>
+        <li>Represented Rajasthan at IILB Enterprise GIS Portal Demonstration — national-level showcase.</li>
+      </ul></div></div>
+    </div>
+    <div class="exp-item fade-up">
+      <div class="exp-header" onclick="toggleExp(this)">
+        <div><div class="exp-role">Project Manager</div><div class="exp-co">Scanpoint Geomatics Limited</div></div>
+        <div class="exp-meta"><div class="exp-period">2019 – 2023</div><div class="exp-arrow">↓</div></div>
+      </div>
+      <div class="exp-body"><div class="exp-inner"><ul>
+        <li>Spearheaded Agra Smart City and Bihar Sharif Smart City project delivery from start to completion.</li>
+        <li>Led a cross-functional team of 150+ surveyors to deliver 4 lakh+ geo-tagged properties.</li>
+        <li>Organised 180+ GIS layer database from government departments, creating a full digital GIS library.</li>
+        <li>Trained 23 Smart City departments — achieved 50% rise in departmental productivity.</li>
+        <li>Coordinated District Administration Covid mapping: geofencing and updating 5,000+ active cases.</li>
+      </ul></div></div>
+    </div>
+    <div class="exp-item fade-up">
+      <div class="exp-header" onclick="toggleExp(this)">
+        <div><div class="exp-role">Manager — Business Development</div><div class="exp-co">Manpar Icon Technologies</div></div>
+        <div class="exp-meta"><div class="exp-period">2018 – 2019</div><div class="exp-arrow">↓</div></div>
+      </div>
+      <div class="exp-body"><div class="exp-inner"><ul>
+        <li>Managed PMAY DPR Project for Aligarh District: database verification, beneficiary documentation, fund transfer.</li>
+        <li>Prepared SOPs, Tender Documents, and Technical Methodology Documents for bidding projects.</li>
+        <li>Built and maintained relationships with government agencies; reviewed contracts for accuracy.</li>
+      </ul></div></div>
+    </div>
+    <div class="exp-item fade-up">
+      <div class="exp-header" onclick="toggleExp(this)">
+        <div><div class="exp-role">Senior Tech Lead → Team Leader GIS → Project Executive</div><div class="exp-co">Stesalit Systems Limited</div></div>
+        <div class="exp-meta"><div class="exp-period">2010 – 2018</div><div class="exp-arrow">↓</div></div>
+      </div>
+      <div class="exp-body"><div class="exp-inner"><ul>
+        <li>Planned demand survey across 46 cities of Odisha — reduced vendor costs 30% via local manpower strategy.</li>
+        <li>Secured a contract worth INR 3.9 Cr through technical tender docs and solution presentations.</li>
+        <li>Managed PMAY project across 9 Rajasthan cities; established efficient daily monitoring workflows.</li>
+        <li>Supervised DGPS and ETS Survey of 150+ slums in Mumbai — data post-processing and GIS submission.</li>
+        <li>Established MIS entry workflow for 2 lakh records into the Central Government database.</li>
+        <li>Led community development programs for 30+ urban slum integration initiatives.</li>
+      </ul></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow"><span class="section-num">02</span><div class="sep"></div><span class="section-label">Featured Projects</span></div>
+    <h2>Real GIS Systems<br><span>Delivered at Scale</span></h2>
+  </div>
+  <div class="project-grid">
+    <div class="project-card fade-up">
+      <div class="project-img"><img src="riico.jpg" alt="RIICO" onerror="this.parentNode.innerHTML='&lt;div class=&quot;project-img-ph&quot;&gt;RIICO &middot; Rajasthan&lt;/div&gt;'"></div>
+      <div class="project-content">
+        <div class="project-title">RIICO Enterprise GIS Portal</div>
+        <div style="display:inline-flex;align-items:center;gap:.5rem;margin-bottom:.8rem;background:rgba(245,200,66,0.09);border:1px solid rgba(245,200,66,0.28);border-radius:20px;padding:.3rem .9rem;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--gold);letter-spacing:.1em;">&#8377; 23 Cr Project &nbsp;&middot;&nbsp; Delivered in 2 Years</span>
+        </div>
+        <div class="project-desc">Enterprise GIS platform for industrial area management across Rajasthan — drone survey, DGPS benchmark creation, GIS mapping, GIS lab establishment, and full stakeholder training. End-to-end project execution worth &#8377;23 Crore, completed within 2 years.</div>
+        <div class="project-tags"><span class="tag">ArcGIS Enterprise</span><span class="tag">Drone Survey</span><span class="tag">SQL Server</span></div>
+        <a href="https://riicogis.rajasthan.gov.in/riicogiscitizen/" target="_blank" class="project-link">View Live Project →</a>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-img"><img src="bihar.jpg" alt="Bihar Sharif" onerror="this.parentNode.innerHTML='&lt;div class=&quot;project-img-ph&quot;&gt;Bihar Sharif &middot; Smart City&lt;/div&gt;'"></div>
+      <div class="project-content">
+        <div class="project-title">Bihar Sharif Smart City GIS</div>
+        <div class="project-desc">Smart city GIS platform integrating 180+ layers for governance, planning, property survey and citizen &amp; department services.</div>
+        <div class="project-tags"><span class="tag">Smart City</span><span class="tag">Web GIS</span><span class="tag">Data Integration</span></div>
+        <a href="https://gisweb.biharsharifsmartcity.co.in/GIS/Home/GISPortal" target="_blank" class="project-link">View Live Project →</a>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-img"><img src="agra.jpg" alt="Agra" onerror="this.parentNode.innerHTML='&lt;div class=&quot;project-img-ph&quot;&gt;Agra &middot; Smart City&lt;/div&gt;'"></div>
+      <div class="project-content">
+        <div class="project-title">Agra Smart City GIS</div>
+        <div class="project-desc">Smart city GIS platform with 100+ layers for governance, planning, property survey and citizen services, including full departmental training.</div>
+        <div class="project-tags"><span class="tag">Smart City</span><span class="tag">Web GIS</span><span class="tag">Data Integration</span></div>
+        <a href="https://gis.agrasmartcityltd.net/GIS/Login/Login/" target="_blank" class="project-link">View Live Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INDIA IMPACT MAP -->
+<section id="map-section">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow"><span class="section-num">03</span><div class="sep"></div><span class="section-label">Geographic Reach</span></div>
+    <h2>Projects Across<br><span>India — 25+ Cities</span></h2>
+  </div>
+  <div class="map-container">
+    <div class="map-legend fade-up">
+      <div class="legend-group">
+        <div class="legend-group-title">Project Type</div>
+        <div class="legend-items">
+          <div class="legend-item"><div class="ldot dot-ray"></div>Rajiv Awas Yojana (RAY)</div>
+          <div class="legend-item"><div class="ldot dot-csp"></div>City Sanitation Plan (CSP)</div>
+          <div class="legend-item"><div class="ldot dot-hfa"></div>Housing for All (HFAPoA)</div>
+          <div class="legend-item"><div class="ldot dot-sc"></div>Smart City Project</div>
+          <div class="legend-item"><div class="ldot dot-drone"></div>Drone Survey &amp; Enterprise Dev</div>
+          <div class="legend-item"><div class="ldot dot-usha"></div>USHA — Affordable Housing Mission</div>
+        </div>
+      </div>
+      <div class="legend-group">
+        <div class="legend-group-title">States Covered</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+          <span class="tag" style="color:var(--mist)">Rajasthan</span>
+          <span class="tag" style="color:var(--mist)">Chhattisgarh</span>
+          <span class="tag" style="color:var(--mist)">Punjab</span>
+          <span class="tag" style="color:var(--mist)">Uttar Pradesh</span>
+          <span class="tag" style="color:var(--mist)">Bihar</span>
+          <span class="tag" style="color:var(--mist)">Odisha</span>
+          <span class="tag" style="color:var(--mist)">Maharashtra</span>
+          <span class="tag" style="color:var(--mist)">Gujarat</span>
+        </div>
+      </div>
+      <div class="map-stats">
+        <div class="map-stat"><div class="map-stat-val">8</div><div class="map-stat-lbl">States</div></div>
+        <div class="map-stat"><div class="map-stat-val">26+</div><div class="map-stat-lbl">Project Cities</div></div>
+        <div class="map-stat"><div class="map-stat-val">69</div><div class="map-stat-lbl">Cities (HFA+USHA)</div></div>
+        <div class="map-stat"><div class="map-stat-val">3.9Cr</div><div class="map-stat-lbl">Contract Secured</div></div>
+      </div>
+    </div>
+
+    <!-- IMAGE MAP — reference photo with interactive dots overlaid -->
+    <div class="india-map-wrap fade-up" style="transition-delay:.15s">
+      <div class="map-tooltip" id="tt"><div class="tt-city" id="ttc"></div><div class="tt-proj" id="ttp"></div></div>
+
+      <!-- Dot overlay container — positioned relative to image -->
+      <div class="img-map-container">
+        <img src="india-map.png" alt="Work Locations Across India" class="india-bg-img">
+
+        <!-- ── DOTS: positions from real lat/lon → pixel math on 1536×1024 image ── -->
+
+        <!-- Punjab — single dot representing all RAY cities -->
+        <div class="ipin ray pulse-dot" style="left:44%;top:26%"
+          data-city="Punjab — RAY Cities"
+          data-proj="Rajiv Awas Yojana · Bathinda, Jalalabad, Patiala, Batala, Bhatinda"></div>
+
+        <!-- Jaipur, Rajasthan -->
+        <div class="ipin drone pulse-dot" style="left:39%;top:40%"
+          data-city="Jaipur, Rajasthan"
+          data-proj="Drone Survey &amp; Enterprise Dev · HFAPoA · 12 Cities of Rajasthan"></div>
+
+        <!-- Agra, UP -->
+        <div class="ipin sc" style="left:52%;top:39%"
+          data-city="Agra, Uttar Pradesh"
+          data-proj="Smart City Project"></div>
+
+        <!-- Bihar Sharif -->
+        <div class="ipin sc" style="left:57%;top:44%"
+          data-city="Bihar Sharif, Bihar"
+          data-proj="Smart City Project"></div>
+
+          <!-- Chhattisgarh — CSP cities: Bilaspur, Korba, Durg, Bhilai, Rajnandgaon -->
+        <div class="ipin csp pulse-dot" style="left:53%;top:55%"
+          data-city="Chhattisgarh — CSP Cities"
+          data-proj="City Sanitation Plan · Bilaspur, Korba, Durg, Bhilai, Rajnandgaon"></div>
+
+          <!-- Chhattisgarh — RAY cities: Korba, Raipur -->
+        <div class="ipin ray" style="left:52%;top:59%"
+          data-city="Chhattisgarh — RAY Cities"
+          data-proj="Rajiv Awas Yojana · Korba, Raipur"></div>
+
+
+
+        <!-- Bhubaneswar / Odisha -->
+        <div class="ipin hfa pulse-dot" style="left:58%;top:55%"
+          data-city="Odisha — Bhubaneswar"
+          data-proj="HFAPoA · 46 Cities of Odisha"></div>
+
+        <!-- Mumbai — western coast, inside Maharashtra -->
+        <div class="ipin csp" style="left:40%;top:58%"
+          data-city="Mumbai, Maharashtra"
+          data-proj="DGPS &amp; ETS Survey · 150+ Slums"></div>
+
+        <!-- Gujarat — Bhavnagar (72.2°E, 21.8°N) inside Saurashtra peninsula -->
+        <div class="ipin usha pulse-dot" style="left:38%;top:49%"
+          data-city="Gujarat — 11 Cities (USHA)"
+          data-proj="Affordable Housing Mission · Veraval, Botad, Junagadh, Palitana, Keshod, Mangrol, Mahuva, Una, Shihor, Savarkundla, Amreli"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow"><span class="section-num">04</span><div class="sep"></div><span class="section-label">Core Skills</span></div>
+    <h2>Technical &amp;<br><span>Leadership Capabilities</span></h2>
+  </div>
+  <div class="skills-layout">
+    <div class="skill-col fade-up">
+      <h3>GIS &amp; Geospatial Stack</h3>
+      <div class="bar-item"><div class="bar-top"><span class="bl">ArcGIS Pro / ArcMap</span><span class="bv">Expert</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-w="95%"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bl">QGIS</span><span class="bv">Expert</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-w="93%"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bl">ArcGIS Enterprise GIS</span><span class="bv">Expert</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-w="92%"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bl">Global Mapper</span><span class="bv">Advanced</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-w="88%"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bl">PCI Geomatica</span><span class="bv">Advanced</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-w="84%"></div></div></div>
+      <div style="margin-top:2rem;"><div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-bottom:.8rem;">Field Specialisations</div>
+      <div class="tags"><span class="tag">Drone Survey Ops</span><span class="tag">DGPS / ETS</span><span class="tag">Satellite Imagery</span><span class="tag">Photogrammetry</span><span class="tag">Remote Sensing</span><span class="tag">Change Detection</span><span class="tag">Geo-referencing</span><span class="tag">Slum Redevelopment</span><span class="tag">Smart Cities</span></div></div>
+    </div>
+    <div class="skill-col fade-up" style="transition-delay:.1s">
+      <h3>Project &amp; People Leadership</h3>
+      <div class="bar-item"><div class="bar-top"><span class="bl">End-to-End Project Management</span><span class="bv">Expert</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-w="97%"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bl">Stakeholder &amp; Client Management</span><span class="bv">Expert</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-w="95%"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bl">Cross-functional Team Leadership</span><span class="bv">Expert</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-w="95%"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bl">Technical Documentation / SOPs</span><span class="bv">Expert</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-w="90%"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bl">Government Tender Management</span><span class="bv">Advanced</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-w="88%"></div></div></div>
+      <div style="margin-top:2rem;"><div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-bottom:.8rem;">Languages</div>
+      <div class="tags"><span class="tag">English</span><span class="tag">Hindi</span><span class="tag">Bhojpuri</span><span class="tag">Bengali</span><span class="tag">Assamese</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow"><span class="section-num">05</span><div class="sep"></div><span class="section-label">Education</span></div>
+    <h2>Academic<br><span>Qualifications</span></h2>
+  </div>
+  <div class="edu-row">
+    <div class="edu-card fade-up"><div class="edu-year">2024</div><div class="edu-deg">M.Sc. Geography</div><div class="edu-inst">Singhania University, Jhunjhunu</div></div>
+    <div class="edu-card fade-up"><div class="edu-year">2010</div><div class="edu-deg">PG Diploma in GIS &amp; Remote Sensing</div><div class="edu-inst">Jadavpur University, Kolkata</div></div>
+    <div class="edu-card fade-up"><div class="edu-year">2009</div><div class="edu-deg">B.A. Geography (Hons.)</div><div class="edu-inst">St. Xavier's College, Ranchi</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="section-header fade-up" style="margin-bottom:1.5rem">
+      <div class="section-eyebrow" style="justify-content:center"><span class="section-num">06</span><div class="sep"></div><span class="section-label">Contact</span></div>
+      <h2 style="text-align:center">Let's Build<br><span>Something Together</span></h2>
+    </div>
+    <p class="fade-up">Open to Work & Currently exploring opportunities.</p>
+    <div class="contact-cards fade-up">
+      <a href="tel:+919341056290" class="cc"><div class="cc-label">Primary</div><div class="cc-val">+91 9341056290</div></a>
+      <a href="tel:+919528273645" class="cc"><div class="cc-label">WhatsApp</div><div class="cc-val">+91 9528273645</div></a>
+      <a href="https://www.linkedin.com/in/sunil-thakur-00394728/" target="_blank" class="cc"><div class="cc-label">LinkedIn</div><div class="cc-val">View Profile →</div></a>
+    </div>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;" class="fade-up">
+      <a href="tel:+919341056290" class="btn-sky">Let's Connect</a>
+      <a href="https://drive.google.com/uc?export=download&id=1nvDyCFLUM0L9b2wB--B46QOyZUC21wtf" target="_blank" class="btn-ghost">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v8M4 6l3 3 3-3M2 11h10"/></svg>
+        Download CV
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2026 Sunil Thakur</span>
+  <span>Project Manager &middot; GIS &amp; Drone Mapping &middot; India</span>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('a,button,[onclick],.ipin,.kpi,.project-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='14px';cur.style.height='14px';ring.style.width='50px';ring.style.height='50px';ring.style.borderColor='rgba(0,210,255,.7)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';ring.style.width='34px';ring.style.height='34px';ring.style.borderColor='rgba(0,210,255,.35)';});
+});
+// NAV
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>40));
+// ACCORDION
+function toggleExp(h){h.closest('.exp-item').classList.toggle('open');}
+// SCROLL REVEAL
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target);}}),{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+// BARS
+const barObs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll('.bar-fill[data-w]').forEach(b=>setTimeout(()=>b.style.width=b.dataset.w,200));barObs.unobserve(x.target);}}),{threshold:.2});
+document.querySelectorAll('.skill-col').forEach(el=>barObs.observe(el));
+// COUNTER
+function animCount(el){
+  const fmt=el.dataset.format,target=parseInt(el.dataset.count),dur=1400,start=performance.now();
+  (function step(now){const p=Math.min((now-start)/dur,1),ease=1-Math.pow(1-p,3),val=Math.round(target*ease);
+    el.textContent=fmt==='lakh'?(val/100000).toFixed(1)+'L':val;if(p<1)requestAnimationFrame(step);})(start);
+}
+const cObs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll('[data-count]').forEach(animCount);cObs.unobserve(x.target);}}),{threshold:.3});
+document.querySelectorAll('.kpi-grid').forEach(el=>cObs.observe(el));
+// MAP TOOLTIP — works with .ipin divs overlaid on image
+const tt=document.getElementById('tt'),ttc=document.getElementById('ttc'),ttp=document.getElementById('ttp');
+const mw=document.querySelector('.india-map-wrap');
+document.querySelectorAll('.ipin').forEach(dot=>{
+  dot.addEventListener('mouseenter',()=>{
+    ttc.textContent=dot.dataset.city;
+    ttp.textContent=dot.dataset.proj;
+    tt.classList.add('vis');
+  });
+  dot.addEventListener('mousemove',e=>{
+    const r=mw.getBoundingClientRect();
+    let x=e.clientX-r.left+18,y=e.clientY-r.top-14;
+    if(x+240>r.width)x=e.clientX-r.left-250;
+    if(y<0)y=e.clientY-r.top+20;
+    tt.style.left=x+'px';tt.style.top=y+'px';
+  });
+  dot.addEventListener('mouseleave',()=>tt.classList.remove('vis'));
+});
+</script>
+</body>
+</html>
