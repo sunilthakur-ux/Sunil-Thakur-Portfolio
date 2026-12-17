@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sunil Thakur — GIS & Drone Survey Leader</title>
+<title>Sunil Thakur — GIS &amp; Geospatial Project Manager</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -11,9 +11,9 @@
 :root{--ink:#060B14;--ink2:#0D1421;--panel:rgba(255,255,255,0.03);--border:rgba(255,255,255,0.07);--bh:rgba(0,210,255,0.35);--steel:#7A90AA;--mist:#B0C4D8;--sky:#00D2FF;--sky2:#0085FF;--gold:#F5C842;--green:#22D97A;--white:#F4F8FF;--r:14px;--nh:72px;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{background:var(--ink);color:var(--white);font-family:'Inter',sans-serif;font-weight:400;overflow-x:hidden;cursor:none;}
-#cur{position:fixed;width:8px;height:8px;background:var(--sky);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .15s,height .15s;}
-#cur-ring{position:fixed;width:34px;height:34px;border:1px solid rgba(0,210,255,0.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .2s;}
+body{background:var(--ink);color:var(--white);font-family:'Inter',sans-serif;font-weight:400;overflow-x:hidden;}
+@media (pointer:fine){body{cursor:none;} #cur{display:block;} #cur-ring{display:block;}}\n@media (pointer:coarse){#cur,#cur-ring{display:none!important;}}\n#cur{display:none;position:fixed;width:8px;height:8px;background:var(--sky);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .15s,height .15s;}
+#cur-ring{display:none;position:fixed;width:34px;height:34px;border:1px solid rgba(0,210,255,0.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .2s;}
 body::before{content:'';position:fixed;inset:0;z-index:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.022;pointer-events:none;}
 .blob{position:fixed;border-radius:50%;filter:blur(130px);pointer-events:none;z-index:0;}
 .b1{width:700px;height:700px;background:rgba(0,133,255,0.07);top:-250px;right:-200px;}
@@ -194,6 +194,28 @@ footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--bord
   .skills-layout,.edu-row{grid-template-columns:1fr;}
   footer{flex-direction:column;gap:.5rem;text-align:center;}
 }
+
+@media(max-width:600px){
+  :root{--nh:62px;}
+  .nav-logo{font-size:1.05rem;}
+  .hero{min-height:auto;padding-top:calc(var(--nh) + 3rem);padding-bottom:5rem;}
+  h1{font-size:clamp(3rem,15vw,4.5rem);}
+  .hero-card{padding:1.25rem;}
+  .kpi-grid{gap:.65rem;}
+  .kpi{padding:.9rem;}
+  .kpi-val{font-size:2rem;}
+  .exp-header{grid-template-columns:1fr;gap:.8rem;padding:1.25rem;}
+  .exp-meta{justify-content:space-between;}
+  .exp-inner{padding:0 1.25rem 1.4rem;}
+  .edu-row{grid-template-columns:1fr;}
+  .contact-cards{flex-direction:column;align-items:stretch;}
+  footer{padding:1.5rem;}
+  .scroll-hint{display:none;}
+}
+@media (pointer:fine){body{cursor:none;} #cur{display:block;} #cur-ring{display:block;}}\n@media (pointer:coarse){#cur,#cur-ring{display:none!important;}}\n@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+}
+
 </style>
 </head>
 <body>
@@ -231,7 +253,7 @@ footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--bord
     </div>
     <h1>Sunil<br><em>Thakur</em></h1>
     <p class="hero-sub">Project Manager &middot; Geospatial Technology &middot; India</p>
-    <p class="hero-desc">15+ years delivering drone surveys, Smart City GIS portals, and large-scale government programmes across India. From slum mapping in Mumbai to enterprise GIS for Rajasthan — built for the UAV era.</p>
+    <p class="hero-desc">13+ years of experience delivering GIS, remote sensing, drone survey and geospatial programmes for government and urban-development clients across India. Experienced in leading multidisciplinary teams, enterprise GIS delivery, field operations and large-scale spatial data programmes.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-sky">Get in Touch</a>
       <a href="#experience" class="btn-ghost">View Work</a>
@@ -242,7 +264,7 @@ footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--bord
     </div>
   </div>
   <div class="hero-right">
-    <div class="hero-badge">Open to Opportunities</div>
+    <div class="hero-badge">GIS · Drone · Enterprise Solutions</div>
     <div class="hero-card">
       <div class="hc-label">Career Impact</div>
       <div class="kpi-grid">
@@ -255,8 +277,8 @@ footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--bord
           <div class="kpi-lbl">Properties geo-tagged &amp; delivered</div>
         </div>
         <div class="kpi fade-up">
-          <div class="kpi-val"><span data-count="69">0</span></div>
-          <div class="kpi-lbl">Cities impacted across India</div>
+          <div class="kpi-val"><span data-count="200">0</span></div>
+          <div class="kpi-lbl">Cities covered through GIS programmes</div>
         </div>
         <div class="kpi fade-up">
           <div class="kpi-val"><span data-count="50">0</span><span class="hl">%</span></div>
@@ -273,11 +295,30 @@ footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--bord
 
 <div class="divider"></div>
 
+
+<div class="divider"></div>
+<section id="profile-summary">
+  <div class="section-header fade-up">
+    <div class="section-eyebrow"><span class="section-num">00</span><div class="sep"></div><span class="section-label">Professional Profile</span></div>
+    <h2>Connecting geospatial technology<br><span>with real-world delivery</span></h2>
+  </div>
+  <div class="skills-layout">
+    <div class="fade-up">
+      <p class="hero-desc" style="max-width:720px;font-size:1rem;">GIS and geospatial project manager with 13+ years of experience across urban development, Smart Cities, remote sensing, drone mapping and enterprise GIS. Work has covered more than 200 cities through programmes involving PMAY, RAY, NULM, Smart Cities, sanitation planning and master planning.</p>
+    </div>
+    <div class="fade-up">
+      <div class="tags">
+        <span class="tag">Programme & Project Management</span><span class="tag">Government Stakeholder Coordination</span><span class="tag">GIS Implementation</span><span class="tag">Drone Survey Operations</span><span class="tag">Spatial Data Management</span><span class="tag">Team Leadership</span><span class="tag">SOP & Tender Documentation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="section-header fade-up">
     <div class="section-eyebrow"><span class="section-num">01</span><div class="sep"></div><span class="section-label">Professional Experience</span></div>
-    <h2>15 Years of<br><span>Field-Proven Delivery</span></h2>
+    <h2>13+ Years of<br><span>Geospatial Project Delivery</span></h2>
   </div>
   <div class="exp-list">
     <div class="exp-item open fade-up">
@@ -286,11 +327,11 @@ footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--bord
         <div class="exp-meta"><div class="exp-period">May 2023 – Present</div><div class="exp-arrow">↓</div></div>
       </div>
       <div class="exp-body"><div class="exp-inner"><ul>
-        <li>Managed RIICO Drone Survey Project end-to-end, coordinating on-site and off-site teams across Rajasthan.</li>
-        <li>Coordinated with DoIT&amp;C for hosting Enterprise GIS Application on Staging and Production Servers.</li>
+        <li>Managed the RIICO geospatial drone survey and Enterprise GIS programme, coordinating field and off-site teams across Rajasthan.</li>
+        <li>Coordinated with client and state IT stakeholders for Enterprise GIS hosting, deployment and production readiness.</li>
         <li>Developed geospatial tools and functionalities using ArcPy scripts in QGIS and ArcGIS Pro.</li>
         <li>Led quality checking of the database with Unit Offices before final client submission.</li>
-        <li>Represented Rajasthan at IILB Enterprise GIS Portal Demonstration — national-level showcase.</li>
+        <li>Supported stakeholder demonstrations, user training, data quality reviews and operational handover for the Enterprise GIS platform.</li>
       </ul></div></div>
     </div>
     <div class="exp-item fade-up">
@@ -356,6 +397,15 @@ footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--bord
       </div>
     </div>
     <div class="project-card fade-up">
+      <div class="project-img-ph">Mining · Geospatial Survey</div>
+      <div class="project-content">
+        <div class="project-title">Drone-Based Mining Survey & Compliance</div>
+        <div class="project-desc">Project planning and field coordination for a geospatial mining survey and compliance programme. Workstreams include lease inventory review, survey control, boundary verification, drone survey execution, spatial assessment, SOP development and GIS platform enablement.</div>
+        <div class="project-tags"><span class="tag">Mining GIS</span><span class="tag">Drone Survey</span><span class="tag">Lease Assessment</span></div>
+        <span class="project-link">Mining & Geospatial Programme</span>
+      </div>
+    </div>
+    <div class="project-card fade-up">
       <div class="project-img"><img src="bihar.jpg" alt="Bihar Sharif" onerror="this.parentNode.innerHTML='&lt;div class=&quot;project-img-ph&quot;&gt;Bihar Sharif &middot; Smart City&lt;/div&gt;'"></div>
       <div class="project-content">
         <div class="project-title">Bihar Sharif Smart City GIS</div>
@@ -382,7 +432,7 @@ footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--bord
 <section id="map-section">
   <div class="section-header fade-up">
     <div class="section-eyebrow"><span class="section-num">03</span><div class="sep"></div><span class="section-label">Geographic Reach</span></div>
-    <h2>Projects Across<br><span>India — 25+ Cities</span></h2>
+    <h2>Projects Across<br><span>India — 200+ Cities</span></h2>
   </div>
   <div class="map-container">
     <div class="map-legend fade-up">
@@ -412,8 +462,8 @@ footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--bord
       </div>
       <div class="map-stats">
         <div class="map-stat"><div class="map-stat-val">8</div><div class="map-stat-lbl">States</div></div>
-        <div class="map-stat"><div class="map-stat-val">26+</div><div class="map-stat-lbl">Project Cities</div></div>
-        <div class="map-stat"><div class="map-stat-val">69</div><div class="map-stat-lbl">Cities (HFA+USHA)</div></div>
+        <div class="map-stat"><div class="map-stat-val">200+</div><div class="map-stat-lbl">Cities worked across</div></div>
+        <div class="map-stat"><div class="map-stat-val">13+</div><div class="map-stat-lbl">Years of experience</div></div>
         <div class="map-stat"><div class="map-stat-val">3.9Cr</div><div class="map-stat-lbl">Contract Secured</div></div>
       </div>
     </div>
@@ -496,7 +546,7 @@ footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--bord
       <div class="bar-item"><div class="bar-top"><span class="bl">Global Mapper</span><span class="bv">Advanced</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-w="88%"></div></div></div>
       <div class="bar-item"><div class="bar-top"><span class="bl">PCI Geomatica</span><span class="bv">Advanced</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-w="84%"></div></div></div>
       <div style="margin-top:2rem;"><div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin-bottom:.8rem;">Field Specialisations</div>
-      <div class="tags"><span class="tag">Drone Survey Ops</span><span class="tag">DGPS / ETS</span><span class="tag">Satellite Imagery</span><span class="tag">Photogrammetry</span><span class="tag">Remote Sensing</span><span class="tag">Change Detection</span><span class="tag">Geo-referencing</span><span class="tag">Slum Redevelopment</span><span class="tag">Smart Cities</span></div></div>
+      <div class="tags"><span class="tag">Drone Survey Ops</span><span class="tag">DGPS / ETS</span><span class="tag">Satellite Imagery</span><span class="tag">Photogrammetry</span><span class="tag">Remote Sensing</span><span class="tag">Change Detection</span><span class="tag">Geo-referencing</span><span class="tag">Slum Redevelopment</span><span class="tag">Smart Cities</span><span class="tag">3D City Modelling</span><span class="tag">Mining GIS</span><span class="tag">DEM / DSM</span><span class="tag">Volume Estimation</span><span class="tag">Enterprise Geodatabase</span><span class="tag">ArcPy / Python</span><span class="tag">SQL Server</span></div></div>
     </div>
     <div class="skill-col fade-up" style="transition-delay:.1s">
       <h3>Project &amp; People Leadership</h3>
@@ -535,7 +585,7 @@ footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--bord
       <div class="section-eyebrow" style="justify-content:center"><span class="section-num">06</span><div class="sep"></div><span class="section-label">Contact</span></div>
       <h2 style="text-align:center">Let's Build<br><span>Something Together</span></h2>
     </div>
-    <p class="fade-up">Open to Work & Currently exploring opportunities.</p>
+    <p class="fade-up">For professional enquiries, project collaborations and geospatial programme discussions, get in touch.</p>
     <div class="contact-cards fade-up">
       <a href="tel:+919341056290" class="cc"><div class="cc-label">Primary</div><div class="cc-val">+91 9341056290</div></a>
       <a href="tel:+919528273645" class="cc"><div class="cc-label">WhatsApp</div><div class="cc-val">+91 9528273645</div></a>
@@ -553,15 +603,17 @@ footer{padding:1.5rem 4rem;background:var(--ink);border-top:1px solid var(--bord
 
 <footer>
   <span>&copy; 2026 Sunil Thakur</span>
-  <span>Project Manager &middot; GIS &amp; Drone Mapping &middot; India</span>
+  <span>GIS &amp; Geospatial Project Manager &middot; India</span>
 </footer>
 
 <script>
 // CURSOR
 const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+if(window.matchMedia('(pointer:fine)').matches){
 let mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
 (function animRing(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+}
 document.querySelectorAll('a,button,[onclick],.ipin,.kpi,.project-card').forEach(el=>{
   el.addEventListener('mouseenter',()=>{cur.style.width='14px';cur.style.height='14px';ring.style.width='50px';ring.style.height='50px';ring.style.borderColor='rgba(0,210,255,.7)';});
   el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';ring.style.width='34px';ring.style.height='34px';ring.style.borderColor='rgba(0,210,255,.35)';});
@@ -572,8 +624,10 @@ window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.s
 // ACCORDION
 function toggleExp(h){h.closest('.exp-item').classList.toggle('open');}
 // SCROLL REVEAL
+if('IntersectionObserver' in window){
 const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target);}}),{threshold:.1});
 document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+}else{document.querySelectorAll('.fade-up').forEach(el=>el.classList.add('in'));}
 // BARS
 const barObs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.querySelectorAll('.bar-fill[data-w]').forEach(b=>setTimeout(()=>b.style.width=b.dataset.w,200));barObs.unobserve(x.target);}}),{threshold:.2});
 document.querySelectorAll('.skill-col').forEach(el=>barObs.observe(el));
